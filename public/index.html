@@ -26,219 +26,166 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/img/planet.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-grotesk.woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://exoplanet.fans/#org","name":"Exoplanet","legalName":"Exoplanet OÜ","url":"https://exoplanet.fans/","logo":"https://exoplanet.fans/img/logo-512.png","email":"hello@exoplanet.fans","foundingDate":"2026-11-16","identifier":"17648645","description":"Software studio building white label live streaming platforms for brands, creator communities and operators.","address":{"@type":"PostalAddress","streetAddress":"Tartu mnt 67/1-13b","addressLocality":"Tallinn","postalCode":"10115","addressCountry":"EE"}},{"@type":"WebSite","@id":"https://exoplanet.fans/#site","url":"https://exoplanet.fans/","name":"Exoplanet","inLanguage":"en","publisher":{"@id":"https://exoplanet.fans/#org"}},{"@type":"WebPage","url":"https://exoplanet.fans/","name":"Exoplanet | White label live streaming platforms","isPartOf":{"@id":"https://exoplanet.fans/#site"},"about":{"@id":"https://exoplanet.fans/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://exoplanet.fans/img/og-share.jpg","width":1200,"height":630}}]}</script>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.slot{clip-path:none!important}</style></noscript>
 <style>
-:root{--ink:#040A1C;--deep:#071538;--navy:#0B2A6E;--blue:#0A72FF;--sky:#63B8E6;--lav:#B79BFF;--cream:#F6F0E8;--muted:#9FB0D3;--line:rgba(120,160,255,.16);--glass:rgba(10,24,64,.55)}
+@font-face{font-family:"Schibsted Grotesk";src:url(/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+:root{--ink:#040A1C;--navy:#0B2A6E;--blue:#0A72FF;--sky:#63B8E6;--lav:#B79BFF;--cream:#F6F0E8;--soft:rgba(246,240,232,.74);--r:12px;--m:clamp(16px,2.6vw,40px);--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{background:var(--ink);color:var(--cream);font:400 clamp(1.0625rem,1rem + .25vw,1.1875rem)/1.45 var(--f);letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+::selection{background:var(--sky);color:var(--ink)}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.neb{position:fixed;inset:-3%;z-index:0;pointer-events:none;background:url(/img/nebula.webp) right top/cover no-repeat,radial-gradient(60% 50% at 80% 10%,rgba(10,114,255,.18),transparent 70%),radial-gradient(50% 45% at 10% 60%,rgba(183,155,255,.14),transparent 70%),radial-gradient(70% 50% at 50% 110%,rgba(11,42,110,.7),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(-2%,2%,0) scale(1.06)}}
 main,header,footer{position:relative;z-index:1}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.grad{background:linear-gradient(95deg,var(--blue),var(--sky) 50%,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:var(--r);background:var(--sky);color:var(--ink);font:600 1.0625rem/1 var(--f);letter-spacing:-.01em;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.btn:hover{transform:translateY(-3px);background:var(--cream)}
+.btn:active{transform:translateY(0) scale(.98)}
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:20;backdrop-filter:blur(14px);background:linear-gradient(rgba(4,10,28,.75),rgba(4,10,28,.35));border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
-.logo svg{width:34px;height:34px}
-.links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
-.links a:hover{color:var(--cream)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.25s;cursor:pointer}
-.btn.p{background:linear-gradient(95deg,var(--blue),#4C8DFF 55%,var(--lav));border-color:transparent;color:#fff;box-shadow:0 8px 30px rgba(10,114,255,.35)}
-.btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(10,114,255,.55)}
-.btn.g{background:rgba(255,255,255,.04)}
-.btn.g:hover{background:rgba(255,255,255,.1)}
+header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px var(--m);z-index:5}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.375rem;letter-spacing:-.04em}
+.logo svg{width:38px;height:38px}
+nav{display:flex;align-items:center;gap:clamp(18px,3vw,44px);font-weight:600}
+nav a{transition:opacity .2s}
+nav a:hover{opacity:.6}
 /* hero */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);background:var(--glass)}
-.dot{width:8px;height:8px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 0 rgba(255,77,109,.7);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,77,109,0)}100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}}
-h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:22px 0}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:540px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.stage{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}
-.planet{position:absolute;inset:19%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 28%,#7fd0f5 0,var(--blue) 28%,var(--navy) 62%,#030a24 100%);box-shadow:0 0 90px rgba(10,114,255,.55),0 0 200px rgba(183,155,255,.25),inset -38px -30px 70px rgba(2,6,20,.92),inset 10px 8px 40px rgba(160,220,255,.25);animation:float 9s ease-in-out infinite}
-.bands{position:absolute;inset:0;width:200%;background:repeating-linear-gradient(172deg,rgba(255,255,255,.0) 0 22px,rgba(183,155,255,.2) 22px 34px,rgba(99,184,230,.16) 34px 52px,rgba(255,255,255,0) 52px 70px);mix-blend-mode:screen;animation:spin 38s linear infinite}
-.clouds{position:absolute;inset:0;width:200%;background:radial-gradient(40px 14px at 20% 30%,rgba(246,240,232,.3),transparent),radial-gradient(70px 18px at 60% 55%,rgba(246,240,232,.22),transparent),radial-gradient(50px 12px at 85% 78%,rgba(246,240,232,.25),transparent),radial-gradient(60px 16px at 40% 85%,rgba(246,240,232,.18),transparent);animation:spin 22s linear infinite}
-@keyframes spin{to{transform:translateX(-50%)}}
-@keyframes float{50%{transform:translateY(-12px)}}
-.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 60px rgba(10,114,255,.55));animation:float 9s ease-in-out infinite}
-.stage:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(10,114,255,.35),transparent 68%);animation:glow 6s ease-in-out infinite alternate}
-@keyframes glow{to{opacity:.55;transform:scale(1.12)}}
-.orbit{position:absolute;inset:3%;border:1px dashed rgba(120,160,255,.28);border-radius:50%}
-.orbit.o2{inset:-4%;border-color:rgba(183,155,255,.2)}
-.sat{position:absolute;inset:3%;animation:rot 26s linear infinite}
-.sat.s2{inset:-4%;animation-duration:40s;animation-direction:reverse}
-@keyframes rot{to{transform:rotate(360deg)}}
-.chip{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);animation:rot 26s linear infinite reverse;white-space:nowrap;font-size:12px;font-weight:600;padding:8px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);display:flex;gap:8px;align-items:center}
-.s2 .chip{animation-duration:40s;animation-direction:normal;top:100%}
-.moon{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--lav) 55%,#4b3a99);box-shadow:0 0 18px var(--lav)}
-/* sections */
-section{padding:110px 0;position:relative}
-.tag{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);display:flex;gap:10px;align-items:center}
-.tag:before{content:"";width:28px;height:1px;background:var(--sky)}
-h2{font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:16px 0 18px;max-width:760px}
-.sub{color:var(--muted);max-width:620px;font-size:18px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
-.card{position:relative;padding:28px 24px;border-radius:22px;background:linear-gradient(160deg,rgba(14,36,92,.7),rgba(7,21,56,.5));border:1px solid var(--line);backdrop-filter:blur(8px);transition:.35s;overflow:hidden}
-.card:hover{transform:translateY(-6px);border-color:rgba(99,184,230,.5);box-shadow:0 20px 60px rgba(10,114,255,.2)}
-.card:before{content:"";position:absolute;width:160px;height:160px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,rgba(183,155,255,.28),transparent 70%)}
-.i3d{display:block;height:120px;width:auto;margin:-6px 0 14px -8px;filter:drop-shadow(0 12px 24px rgba(10,114,255,.35));transition:transform .5s}
-.card:hover .i3d{transform:translateY(-6px) scale(1.06) rotate(-3deg)}
-.card h3{font-size:19px;margin-bottom:8px;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:15px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.list{margin-top:30px;display:grid;gap:14px;list-style:none}
-.list li{display:flex;gap:14px;align-items:flex-start;color:#d5def2}
-.list li:before{content:"";flex:none;margin-top:9px;width:9px;height:9px;border-radius:50%;background:var(--sky);box-shadow:0 0 12px var(--sky)}
-.phoneBox{position:relative;display:grid;place-items:center;min-height:520px}
-.phoneBox:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px dashed rgba(120,160,255,.3);animation:rot 60s linear infinite}
-.phoneBox:after{content:"";position:absolute;width:520px;height:520px;max-width:100%;border-radius:50%;background:radial-gradient(circle,rgba(10,114,255,.25),transparent 65%)}
-.phone{position:relative;z-index:2;width:250px;height:500px;border-radius:38px;padding:10px;background:linear-gradient(160deg,#1a2f6b,#071538);border:1px solid rgba(160,200,255,.3);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(10,114,255,.3);animation:float 7s ease-in-out infinite}
-.scr img{width:100%;height:100%;object-fit:cover;display:block}
-.scr{height:100%;border-radius:30px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 30%,var(--blue),var(--navy) 55%,#030a24)}
-.scr .mini{position:absolute;left:50%;top:26%;width:110px;height:110px;margin-left:-55px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#9fe0ff,var(--blue) 40%,var(--navy));box-shadow:0 0 50px rgba(99,184,230,.6)}
-.live{position:absolute;top:18px;left:18px;font-size:11px;font-weight:700;background:#ff4d6d;padding:3px 9px;border-radius:6px;letter-spacing:.06em}
-.view{position:absolute;top:18px;right:18px;font-size:11px;background:rgba(0,0,0,.4);padding:3px 9px;border-radius:6px}
-.msgs{position:absolute;left:14px;right:14px;bottom:70px;display:grid;gap:8px;font-size:12px}
-.msgs div{background:rgba(4,10,28,.6);border:1px solid var(--line);padding:7px 11px;border-radius:12px;width:fit-content;animation:in 6s infinite backwards}
-.msgs div:nth-child(2){animation-delay:1.2s;margin-left:30px}
-.msgs div:nth-child(3){animation-delay:2.4s}
-@keyframes in{0%,8%{opacity:0;transform:translateY(10px)}16%,90%{opacity:1;transform:none}100%{opacity:0}}
-.bar{position:absolute;left:14px;right:14px;bottom:16px;height:42px;border-radius:21px;background:rgba(255,255,255,.1);display:flex;align-items:center;padding:0 16px;font-size:12px;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative}
-.steps:before{content:"";position:absolute;left:6%;right:6%;top:27px;height:1px;background:linear-gradient(90deg,var(--blue),var(--sky),var(--lav));opacity:.6}
-.step{padding:0 18px;text-align:center}
-.node{width:54px;height:54px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--ink);border:1px solid var(--sky);box-shadow:0 0 28px rgba(99,184,230,.45);position:relative}
-.step h3{margin-bottom:6px}
-.step p{color:var(--muted);font-size:15px}
-.band{margin:0 auto;border-radius:34px;padding:80px 30px 230px;text-align:center;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 140% at 50% 120%,rgba(10,114,255,.55),transparent 65%),linear-gradient(160deg,rgba(14,36,92,.8),rgba(4,10,28,.6))}
-.hz{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none;z-index:0}
-.band h2{margin-left:auto;margin-right:auto;position:relative}
-.band p,.band .cta,.band .tag{position:relative;z-index:1}
-.band .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:50px 0 40px;background:linear-gradient(transparent,rgba(4,10,28,.9));color:var(--muted);font-size:14px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
-footer .fh{color:var(--cream);margin-bottom:10px;font-size:14px;font-weight:600}
-footer a:hover{color:var(--cream)}
-.copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px var(--m) 26vh;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:url(/img/nebula.webp) right top/cover no-repeat;mix-blend-mode:screen;opacity:.9;pointer-events:none}
+.hz{position:absolute;z-index:1;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none;animation:rise 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(14%);opacity:0}}
+h1{position:relative;z-index:2;word-spacing:.06em;font-weight:800;font-size:clamp(3.25rem,12.4vw,12.5rem);line-height:.9;letter-spacing:-.055em}
+h1 .l{display:block;white-space:nowrap}
+.slot{display:inline-block;width:2.5em;height:.7em;margin-right:.1em;border-radius:var(--r);overflow:hidden;vertical-align:baseline;background:var(--navy);clip-path:inset(0 100% 0 0);animation:shutter 1.1s .25s cubic-bezier(.7,0,.2,1) forwards}
+.slot img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.12);animation:settle 1.4s .25s cubic-bezier(.2,.8,.2,1) forwards,pan 16s 1.7s ease-in-out infinite alternate}
+@keyframes shutter{to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes pan{from{object-position:20% 46%}to{object-position:80% 54%}}
+.sub{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,48px);max-width:1280px}
+.sub p{max-width:30ch;font-size:clamp(1.25rem,1.1rem + .7vw,1.625rem);line-height:1.3;font-weight:500}
+/* colour fields */
+.field{position:relative;min-height:78svh;padding:var(--m);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr auto;column-gap:16px;overflow:hidden}
+.field p{grid-column:8/12;grid-row:1;align-self:start;max-width:30ch;font-size:1.125rem;padding-top:clamp(8px,2vw,32px)}
+.field h2{grid-column:1/9;grid-row:2;font-weight:800;font-size:clamp(3.5rem,9vw,9.5rem);line-height:.9;letter-spacing:-.055em}
+.field img{position:absolute;right:calc(var(--m) + 2vw);bottom:var(--m);height:min(46%,360px);width:auto;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.field:hover img{transform:translateY(-14px) rotate(-3deg)}
+.field.mir p{grid-column:2/6;text-align:left}
+.field.mir h2{grid-column:5/13;text-align:right}
+.field.mir img{right:auto;left:calc(var(--m) + 2vw)}
+.f1{background:var(--lav);color:var(--ink)}.f2{background:var(--navy)}.f3{background:var(--cream);color:var(--ink)}.f4{background:var(--sky);color:var(--ink)}
+/* stages */
+.sec{padding:clamp(72px,9vw,150px) var(--m)}
+h3.big{font-weight:800;font-size:clamp(3rem,6.4vw,6.5rem);line-height:.95;letter-spacing:-.05em;max-width:20ch;margin-bottom:clamp(40px,5vw,72px)}
+.bar{display:flex;gap:6px;align-items:stretch}
+.stage{display:flex;flex-direction:column;gap:18px;min-width:12%}
+.seg{height:max(30vh,230px);border-radius:var(--r);padding:20px;font-weight:700;font-size:clamp(1.25rem,2vw,1.875rem);letter-spacing:-.03em;line-height:1.05;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stage:hover .seg{transform:translateY(-8px)}
+.stage p{max-width:22ch;font-size:1.0625rem}
+.s1 .seg{background:var(--navy)}.s2 .seg{background:var(--blue);color:var(--ink)}.s3 .seg{background:var(--lav);color:var(--ink)}.s4 .seg{background:var(--sky);color:var(--ink)}
+/* showcase */
+.show h2{font-weight:600;font-size:clamp(1.5rem,2.4vw,2.25rem);line-height:1.1;letter-spacing:-.03em;max-width:24ch;margin-bottom:clamp(20px,2vw,32px)}
+.type{display:block;width:100%;background:none;border:0;color:var(--cream);font:800 clamp(2.75rem,8vw,8.25rem)/1 var(--f);letter-spacing:-.055em;caret-color:var(--sky);outline:0;padding:0 0 .06em}
+.type::placeholder{color:rgba(246,240,232,.35)}
+.type:focus-visible{outline:0;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:.06em;text-underline-offset:.1em}
+.ans{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(28px,3vw,48px)}
+.mock{background:#0B1530;border-radius:var(--r);overflow:hidden;font-size:15px}
+.mock .u{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#091126;color:var(--soft);font-size:14px;font-weight:600}
+.mock .u b{width:10px;height:10px;border-radius:50%;background:#ff5f57;margin-right:8px}
+.mock .t{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-weight:700}
+.mock .t span{display:flex;align-items:center;gap:10px;min-width:0}
+.mock .t i{flex:none;width:30px;height:30px;border-radius:8px;background:var(--sky);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800}
+.mock .t em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock .t u{text-decoration:none;flex:none;background:var(--sky);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:700;font-size:14px}
+.mock .v{position:relative;aspect-ratio:16/9;overflow:hidden}
+.mock .v img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.mock .v s{position:absolute;left:12px;top:12px;text-decoration:none;background:#e5365a;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px}
+.mock .f{padding:12px 16px;color:var(--soft);font-size:14px}
+.ex{display:flex;gap:10px;flex-wrap:wrap;align-self:end}
+.ex button{height:44px;padding:0 18px;border-radius:var(--r);border:0;background:var(--navy);color:var(--cream);font:600 1rem var(--f);letter-spacing:-.01em;cursor:pointer;transition:background .2s,transform .2s}
+.ex button:hover{background:var(--blue);transform:translateY(-2px)}
+/* cta */
+.cta h2{font-weight:800;font-size:clamp(3rem,6.4vw,6.5rem);line-height:.98;letter-spacing:-.05em}
+.cta form{display:flex;align-items:center;flex-wrap:wrap;gap:.14em .2em;font-weight:800;font-size:clamp(3rem,6.4vw,6.5rem);line-height:1;letter-spacing:-.05em;margin-top:.1em}
+.cta input{width:9em;max-width:100%;height:1.15em;border:0;border-radius:var(--r);background:var(--navy);color:var(--cream);font:inherit;letter-spacing:inherit;padding:0 .3em;caret-color:var(--sky)}
+.cta input::placeholder{color:rgba(246,240,232,.45)}
+.cta .go{height:1.15em;padding:0 .4em;border-radius:var(--r);background:var(--sky);color:var(--ink);font:inherit;letter-spacing:inherit;border:0;cursor:pointer;transition:transform .25s,background .25s}
+.cta .go:hover{transform:translateY(-4px);background:var(--cream)}
+.cta small{display:block;margin-top:28px;font-size:1rem;color:var(--soft)}
+/* footer */
+footer{background:var(--blue);color:var(--ink);min-height:72svh;padding:var(--m);display:flex;flex-direction:column;font-weight:500}
+.top{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;font-size:.9375rem;line-height:1.4}
+.top div{grid-column:span 3}.top a{grid-column:12/13;justify-self:end;font-weight:700}
+.mail{margin-top:auto;display:block;font-weight:800;font-size:clamp(2.75rem,9.4vw,10rem);line-height:.92;letter-spacing:-.06em;padding:clamp(60px,8vw,120px) 0 28px;transition:letter-spacing .5s}
+.mail:hover{letter-spacing:-.04em}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.875rem;font-weight:600}
+.meta span:nth-child(2){text-align:center}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
 .rv.on{opacity:1;transform:none}
-@media(max-width:900px){.links{display:none}.hero .wrap,.split{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr;gap:34px 0}.steps:before{display:none}.fgrid{grid-template-columns:1fr}.stage{max-width:420px}.chip{font-size:11px}}
-@media(max-width:560px){.grid4,.steps{grid-template-columns:1fr}section{padding:80px 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:900px){nav a:not(:last-child){display:none}.field{min-height:64svh;grid-template-columns:1fr}.field p,.field.mir p{grid-column:1;width:80%;font-size:1rem;text-align:left}.field h2,.field.mir h2{grid-column:1;font-size:13vw;text-align:left}.field img{height:34%;right:var(--m);bottom:calc(var(--m) + 18vw)}.field.mir img{left:auto;right:var(--m)}.bar{flex-direction:column;min-height:70svh}.stage{flex-direction:row;align-items:stretch;gap:14px;flex:var(--g,1) 1 0;min-width:0}.seg{height:auto;min-height:72px;width:46%;flex:none}.stage p{max-width:none;font-size:1rem;align-self:center}.ans{grid-template-columns:1fr}.top div{grid-column:span 6}.top a{grid-column:1/-1;justify-self:start}.meta{flex-direction:column}.meta span:nth-child(2){text-align:left}.hero{padding-bottom:30vh}.mail{font-size:12vw}.cta form{font-size:10vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.slot{clip-path:none}.slot img{transform:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas><div class="neb"></div>
-
-<header><div class="wrap nav">
-<a href="#top" class="logo" aria-label="Exoplanet">
-<svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="lg" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#0A72FF"/><stop offset=".55" stop-color="#63B8E6"/><stop offset="1" stop-color="#B79BFF"/></linearGradient></defs>
-<g transform="rotate(-24 24 24)"><path d="M3 24a21 7.5 0 0 1 42 0" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="11.5" fill="url(#lg)"/><path d="M3 24a21 7.5 0 0 0 42 0" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/><circle cx="43" cy="30" r="2.4" fill="#F6F0E8"/></g></svg>
-<span>Exoplanet</span></a>
-<nav class="links" aria-label="Primary"><a href="#platform">Platform</a><a href="#whitelabel">White label</a><a href="#mission">How we launch</a><a href="#contact">Contact</a></nav>
-<a class="btn p" href="#contact">Get in touch</a>
-</div></header>
-
+<canvas id="sky"></canvas>
+<header>
+<a href="#top" class="logo" aria-label="Exoplanet, home"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#0A72FF"/><stop offset=".55" stop-color="#63B8E6"/><stop offset="1" stop-color="#B79BFF"/></linearGradient></defs><g transform="rotate(-24 24 24)"><path d="M3 24a21 7.5 0 0 1 42 0" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="11.5" fill="url(#lg)"/><path d="M3 24a21 7.5 0 0 0 42 0" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/><circle cx="43" cy="30" r="2.4" fill="#F6F0E8"/></g></svg>Exoplanet</a>
+<nav aria-label="Primary"><a href="#platform">Platform</a><a href="#launch">Launch</a><a href="#preview">Preview</a><a href="#contact">Contact</a></nav>
+</header>
 <main id="top">
-<div class="hero"><div class="wrap">
-<div>
-<span class="eyebrow"><i class="dot"></i>White label streaming platforms</span>
-<h1>Your own live world, <span class="grad">launched under your brand.</span></h1>
-<p class="lead">Exoplanet is a software studio that builds white label live streaming platforms for brands, creator communities and operators. You own the experience, we engineer everything behind it.</p>
-<div class="cta"><a class="btn p" href="#contact">Start your mission</a><a class="btn g" href="#platform">Explore the platform</a></div>
+<section class="hero">
+<h1><span class="l">Your own live</span><span class="l"><span class="slot"><img src="/img/planet.webp" width="720" height="720" alt="" fetchpriority="high"></span>world.</span></h1>
+<div class="sub"><p>Exoplanet builds white label live streaming platforms for brands and creator communities.</p><a class="btn" href="#contact">Start a project</a></div>
+<img class="hz" src="/img/horizon.webp" width="1400" height="788" alt="">
+</section>
+<div id="platform">
+<section class="field f1"><p class="rv">Scheduled or instant streams, multi-host sessions, replays and clips, from any browser or app.</p><h2 class="rv">Go live<br>anywhere</h2><img src="/img/studio.webp" width="288" height="288" alt="A studio camera lens with a small moon in orbit" loading="lazy"></section>
+<section class="field f2 mir"><p class="rv">Live chat, reactions, polls, direct messages and notifications that keep viewers coming back.</p><h2 class="rv">Keep them<br>talking</h2><img src="/img/audience.webp" width="288" height="288" alt="Two chat bubbles with a heart, a star and a tiny planet" loading="lazy"></section>
+<section class="field f3"><p class="rv">Memberships, tips, paid events and revenue sharing, wired to the payment stack you choose.</p><h2 class="rv">Get paid,<br>live</h2><img src="/img/money.webp" width="288" height="288" alt="A coin engraved with a crescent planet, with smaller coins in orbit" loading="lazy"></section>
+<section class="field f4 mir"><p class="rv">Analytics, moderation, payouts, roles and support tools in one console for your team.</p><h2 class="rv">Run the<br>room</h2><img src="/img/console.webp" width="360" height="240" alt="A holographic console with a rising chart and a radar dial" loading="lazy"></section>
 </div>
-<div class="stage" aria-hidden="true">
-<div class="orbit"></div><div class="orbit o2"></div>
-<img class="pimg" src="/img/planet.webp" width="720" height="720" alt="" fetchpriority="high">
-<div class="sat"><div class="chip"><i class="dot"></i>LIVE &nbsp;12.4K watching</div></div>
-<div class="sat s2"><div class="chip"><span class="moon"></span>Subscriptions on</div></div>
-</div>
-</div></div>
-
-<section id="platform"><div class="wrap">
-<div class="rv"><div class="tag">Platform</div>
-<h2>Everything a live platform needs, <span class="grad">in one orbit.</span></h2>
-<p class="sub">Four systems that work together out of the box, so you can focus on your community instead of infrastructure.</p></div>
-<div class="grid4">
-<div class="card rv"><img class="i3d" src="/img/studio.webp" width="288" height="288" alt="" loading="lazy" decoding="async"><h3>Broadcast studio</h3><p>Scheduled or instant streams, multi-host sessions, replays and clips, from any browser or app.</p></div>
-<div class="card rv"><img class="i3d" src="/img/audience.webp" width="288" height="288" alt="" loading="lazy" decoding="async"><h3>Audience engagement</h3><p>Live chat, reactions, polls, direct messages and notifications that keep viewers coming back.</p></div>
-<div class="card rv"><img class="i3d" src="/img/money.webp" width="288" height="288" alt="" loading="lazy" decoding="async"><h3>Monetization</h3><p>Memberships, tips, paid events and revenue sharing, wired to the payment stack you choose.</p></div>
-<div class="card rv"><img class="i3d" src="/img/console.webp" width="360" height="240" alt="" loading="lazy" decoding="async"><h3>Operator console</h3><p>Analytics, moderation, payouts, roles and support tools in one mission control for your team.</p></div>
-</div></div></section>
-
-<section id="whitelabel"><div class="wrap split">
-<div class="rv"><div class="tag">White label</div>
-<h2>Your brand on every <span class="grad">surface.</span></h2>
-<p class="sub">Launch a standalone platform or add live streaming to a product you already run. Either way, your users only ever see you.</p>
-<ul class="list">
-<li>Your name, your colors, your domain, down to the last pixel</li>
-<li>Web and mobile experiences that feel native to your brand</li>
-<li>Open integrations for payments, identity, CRM and analytics</li>
-<li>Custom features built by the same team that runs the core</li>
-</ul></div>
-<div class="phoneBox rv"><div class="phone"><div class="scr"><img src="/img/app.webp" width="520" height="924" alt="Live stream with chat and reactions inside a white label app" loading="lazy" decoding="async"></div></div></div>
+<section class="sec" id="launch">
+<h3 class="big rv">From first call to live.</h3>
+<div class="bar rv">
+<div class="stage s1" style="flex-grow:1.2;--g:1.2"><div class="seg">A conversation</div><p>First, we map your audience, your revenue model and the shape of your platform.</p></div>
+<div class="stage s2" style="flex-grow:4;--g:4"><div class="seg">The build</div><p>Then comes the work: branded design, the core streaming stack and the custom features that make you different.</p></div>
+<div class="stage s3" style="flex-grow:2;--g:2"><div class="seg">Go live</div><p>Next, your domain, your apps and your first creators, with support on standby.</p></div>
+<div class="stage s4" style="flex-grow:3;--g:3"><div class="seg">Keep growing</div><p>After that, new features, new markets and new revenue streams, shipped continuously.</p></div>
 </div></section>
-
-<section id="mission"><div class="wrap">
-<div class="rv" style="text-align:center"><div class="tag" style="justify-content:center">Flight plan</div>
-<h2 style="margin-left:auto;margin-right:auto">From first idea to <span class="grad">live in orbit.</span></h2></div>
-<div class="steps rv">
-<div class="step"><div class="node">01</div><h3>Discover</h3><p>We map your audience, your revenue model and the shape of your platform.</p></div>
-<div class="step"><div class="node">02</div><h3>Build</h3><p>Branded design, core streaming stack and the custom features that make you different.</p></div>
-<div class="step"><div class="node">03</div><h3>Launch</h3><p>Your domain, your apps, your first creators. Go live with support on standby.</p></div>
-<div class="step"><div class="node">04</div><h3>Scale</h3><p>New features, new markets and new revenue streams, shipped continuously.</p></div>
-</div></div></section>
-
-<section id="contact"><div class="wrap"><div class="band rv"><img class="hz" src="/img/horizon.webp" width="1400" height="788" alt="" loading="lazy" decoding="async">
-<div class="tag" style="justify-content:center;position:relative">Ready for launch</div>
-<h2>Create your live experience.</h2>
-<p class="sub" style="margin:0 auto">Tell us what you want to broadcast and who you want to reach. We will come back with a plan.</p>
-<div class="cta"><a class="btn p" href="mailto:hello@exoplanet.fans?subject=Platform%20enquiry" aria-label="Email hello@exoplanet.fans">hello@exoplanet.fans</a></div>
-</div></div></section>
+<section class="sec show" id="preview">
+<h2 class="rv"><label for="brand">See your platform with your name on it.</label></h2>
+<div class="rv"><input id="brand" class="type" type="text" value="Nova Live" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Your brand"></div>
+<div class="ans rv">
+<div class="mock" data-ui aria-live="polite"><div class="u"><b></b><span id="dom">nova-live.com</span></div><div class="t"><span><i id="ini">N</i><em id="nm">Nova Live</em></span><u>Subscribe</u></div><div class="v"><img src="/img/app.webp" width="520" height="924" alt="A live stream with chat and reactions inside a white label app" loading="lazy"><s>LIVE</s></div><div class="f">Your domain, your brand, your audience.</div></div>
+<div class="ex" role="group" aria-label="Example brand names"><button type="button">Nova Live</button><button type="button">Studio Orbit</button><button type="button">Fan Club</button></div>
+</div></section>
+<section class="sec cta" id="contact">
+<h2 class="rv">Let's launch yours.</h2>
+<form class="rv" id="f" novalidate><label class="vh" for="em" style="position:absolute;left:-9999px">Your email</label><input id="em" type="email" placeholder="you@brand.com" autocomplete="email"><button class="go" type="submit">Send</button></form>
+<small class="rv">This opens your email app with a note to hello@exoplanet.fans. Nothing is sent until you press send there.</small>
+</section>
 </main>
-
-<footer><div class="wrap">
-<div class="fgrid">
-<div><div class="logo" style="margin-bottom:12px;color:var(--cream)"><svg viewBox="0 0 48 48" fill="none"><g transform="rotate(-24 24 24)"><path d="M3 24a21 7.5 0 0 1 42 0" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="11.5" fill="url(#lg)"/><path d="M3 24a21 7.5 0 0 0 42 0" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></g></svg><span>Exoplanet</span></div>White label live streaming platforms, engineered in Estonia.</div>
-<div><p class="fh">Company</p>Exoplanet OÜ<br>Registry code 17648645<br>Tartu mnt 67/1-13b<br>10115 Tallinn, Estonia</div>
-<div><p class="fh">Explore</p><a href="#platform">Platform</a><br><a href="#whitelabel">White label</a><br><a href="#mission">Flight plan</a><br><a href="#contact">Contact</a></div>
-</div>
-<div class="copy"><span>&copy; <span id="yr">2026</span> Exoplanet OÜ. All rights reserved.</span><span>Tallinn, Earth</span></div>
-</div></footer>
-
+<footer>
+<div class="top"><div>Tartu mnt 67/1-13b<br>10115 Tallinn, Estonia</div><div>Exoplanet OÜ<br>Registry code 17648645</div><div>White label live streaming platforms.</div><a href="#top">Back to top</a></div>
+<a class="mail" href="mailto:hello@exoplanet.fans">hello<br>@exoplanet.fans</a>
+<div class="meta"><span><a href="#platform">Platform</a> &nbsp; <a href="#launch">Launch</a> &nbsp; <a href="#preview">Preview</a></span><span>&copy; <span id="yr">2026</span> Exoplanet OÜ</span><span>Tallinn, Earth</span></div>
+</footer>
 <script>
 (function(){
 var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2),S=[],K=[],mx=0,my=0,sy=0;
-var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-var cols=['#F6F0E8','#63B8E6','#B79BFF','#9fc4ff'];
-function init(){W=c.width=innerWidth*D;H=c.height=innerHeight*D;S=[];var n=Math.round(innerWidth*innerHeight/5500);
-for(var i=0;i<n;i++){var l=Math.random();S.push({x:Math.random()*W,y:Math.random()*H,r:(0.4+l*1.3)*D,d:0.2+l*0.8,p:Math.random()*6.28,s:0.5+Math.random()*1.5,c:cols[Math.floor(Math.random()*cols.length)]})}}
-function shoot(){if(K.length<2&&Math.random()<0.012){K.push({x:Math.random()*W,y:Math.random()*H*0.5,vx:(6+Math.random()*5)*D,vy:(2+Math.random()*3)*D,l:1})}}
-function draw(t){x.clearRect(0,0,W,H);
-for(var i=0;i<S.length;i++){var s=S[i],a=0.35+0.65*Math.abs(Math.sin(s.p+t*0.001*s.s));
-var px=s.x+mx*s.d*20*D,py=((s.y-sy*s.d*0.25*D)%H+H)%H+my*s.d*20*D;
-x.globalAlpha=a;x.fillStyle=s.c;x.beginPath();x.arc(px,py,s.r,0,6.283);x.fill();
-if(s.r>1.3*D){x.globalAlpha=a*0.25;x.beginPath();x.arc(px,py,s.r*3,0,6.283);x.fill()}}
-x.globalAlpha=1;
-for(var j=K.length-1;j>=0;j--){var k=K[j];var g=x.createLinearGradient(k.x,k.y,k.x-k.vx*9,k.y-k.vy*9);
-g.addColorStop(0,'rgba(246,240,232,'+k.l+')');g.addColorStop(1,'rgba(99,184,230,0)');
-x.strokeStyle=g;x.lineWidth=1.6*D;x.beginPath();x.moveTo(k.x,k.y);x.lineTo(k.x-k.vx*9,k.y-k.vy*9);x.stroke();
-k.x+=k.vx;k.y+=k.vy;k.l-=0.012;if(k.l<=0)K.splice(j,1)}
+var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches,cols=['#F6F0E8','#63B8E6','#B79BFF','#9fc4ff'];
+function init(){W=c.width=innerWidth*D;H=c.height=innerHeight*D;S=[];var n=Math.round(innerWidth*innerHeight/5500);for(var i=0;i<n;i++){var l=Math.random();S.push({x:Math.random()*W,y:Math.random()*H,r:(.4+l*1.3)*D,d:.2+l*.8,p:Math.random()*6.28,s:.5+Math.random()*1.5,c:cols[Math.floor(Math.random()*cols.length)]})}}
+function shoot(){if(K.length<2&&Math.random()<.012){K.push({x:Math.random()*W,y:Math.random()*H*.5,vx:(6+Math.random()*5)*D,vy:(2+Math.random()*3)*D,l:1})}}
+function draw(t){x.clearRect(0,0,W,H);for(var i=0;i<S.length;i++){var s=S[i],a=.35+.65*Math.abs(Math.sin(s.p+t*.001*s.s)),px=s.x+mx*s.d*20*D,py=((s.y-sy*s.d*.25*D)%H+H)%H+my*s.d*20*D;x.globalAlpha=a;x.fillStyle=s.c;x.beginPath();x.arc(px,py,s.r,0,6.283);x.fill()}
+x.globalAlpha=1;for(var j=K.length-1;j>=0;j--){var k=K[j],g=x.createLinearGradient(k.x,k.y,k.x-k.vx*9,k.y-k.vy*9);g.addColorStop(0,'rgba(246,240,232,'+k.l+')');g.addColorStop(1,'rgba(99,184,230,0)');x.strokeStyle=g;x.lineWidth=1.6*D;x.beginPath();x.moveTo(k.x,k.y);x.lineTo(k.x-k.vx*9,k.y-k.vy*9);x.stroke();k.x+=k.vx;k.y+=k.vy;k.l-=.012;if(k.l<=0)K.splice(j,1)}
 shoot();if(!rm)requestAnimationFrame(draw)}
-addEventListener('resize',init);
-addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5});
-addEventListener('scroll',function(){sy=scrollY},{passive:true});
-init();requestAnimationFrame(draw);
+addEventListener('resize',init);addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('scroll',function(){sy=scrollY},{passive:true});init();requestAnimationFrame(draw);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.setProperty('--d',(i%3)*90+'ms');io.observe(el)});
+var b=document.getElementById('brand');function brand(){var v=b.value.trim()||'Your Brand',s=v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'yourbrand';document.getElementById('nm').textContent=v;document.getElementById('ini').textContent=v.charAt(0).toUpperCase();document.getElementById('dom').textContent=s+'.com'}
+b.addEventListener('input',brand);document.querySelectorAll('.ex button').forEach(function(t){t.addEventListener('click',function(){b.value=t.textContent;brand()})});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('em');if(!m.value.trim()){m.focus();return}location.href='mailto:hello@exoplanet.fans?subject='+encodeURIComponent('Platform enquiry')+'&body='+encodeURIComponent('Hi Exoplanet,\n\nI would like to talk about a white label streaming platform.\n\nReply to: '+m.value.trim())});
 document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
