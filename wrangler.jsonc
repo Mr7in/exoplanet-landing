@@ -1,0 +1,11 @@
+{
+  "name": "exoplanet-landing",
+  "main": "src/index.js",
+  "compatibility_date": "2025-01-01",
+  "account_id": "77a67fe6a6ea87b2164f4b82ef5fab12",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [
+    { "pattern": "exoplanet.fans", "custom_domain": true },
+    { "pattern": "www.exoplanet.fans", "custom_domain": true }
+  ]
+}
